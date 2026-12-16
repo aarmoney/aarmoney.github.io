@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Obby: Привіт, Python!</title>
+<meta name="claude:search" content="Гра-тест у стилі блокової смуги перешкод (обі) для дітей, з перемикачем мови українська/English. Блоковий герой стрибає по кольорових платформах над лавою: правильна відповідь — стрибок, помилка — падіння і повернення на чекпоінт. Python quiz for kids, lesson 1: what Python is, algorithms, print(), text in quotes, math and text operations, indentation.">
+<meta property="og:title" content="Code Obby: Привіт, Python!">
+<meta property="og:description" content="Code Obby: Python quiz game for kids. Українська / English.">
+<link rel="icon" href="../favicon.svg">
+<meta name="theme-color" content="#3aa0ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2433;--mute:#5a6478;--sky1:#56b8ff;--sky2:#c9ecff;--card:#ffffff;--line:#1d2433;--green:#2fcf6a;--red:#ff4d4d;--yel:#ffd23f;--org:#ff7a2f;--vio:#7a5cff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--sky1)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 70%,#e8f7ff 100%) fixed;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.wrap{max-width:500px;margin:0 auto;padding:14px 16px 18px;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang{display:inline-flex;background:#fff;border:3px solid var(--line);border-radius:12px;box-shadow:0 4px 0 var(--line);overflow:hidden}
+.lang button{min-width:48px;min-height:40px;font:800 14px Rubik,sans-serif;padding:0 10px}
+.lang button.on{background:var(--yel)}
+.blk{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:0 5px 0 var(--line)}
+.btn{display:block;width:100%;min-height:58px;border:3px solid var(--line);border-radius:14px;box-shadow:0 6px 0 var(--line);font:22px "Russo One",Rubik,sans-serif;letter-spacing:.5px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.btn.go{background:var(--green);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2,.ttl{font-family:"Russo One",Rubik,sans-serif;font-weight:400}
+.sig{margin:auto 0 0;padding-top:16px;text-align:center;font:12px "JetBrains Mono",monospace;color:#3b4a66}
+.sig b{color:var(--ink)}.sig i{display:inline-block;width:6px;height:12px;margin-left:2px;vertical-align:-2px;background:var(--org);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scene{margin:12px -16px 0;position:relative;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+#world{transition:transform .7s cubic-bezier(.45,1.4,.5,1)}
+.jump{animation:jump .7s ease-out}
+@keyframes jump{40%{transform:translateY(-46px)}}
+.fall{animation:fall 1.1s ease-in forwards}
+@keyframes fall{30%{transform:translateY(-20px)}80%{transform:translateY(120px);opacity:1}100%{transform:translateY(120px);opacity:0}}
+.spawn{animation:spawn .6s ease-out}
+@keyframes spawn{from{opacity:0;transform:translateY(-30px)}}
+.idle{animation:idle 1.6s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{text-align:center}
+#start h1{margin:10px 0 4px;font-size:clamp(34px,10vw,46px);line-height:1;color:#fff;-webkit-text-stroke:2px var(--line);text-shadow:0 5px 0 var(--line)}
+#start .lesson{display:inline-block;margin-top:6px;padding:4px 12px;background:var(--yel);border:3px solid var(--line);border-radius:10px;font:800 14px Rubik,sans-serif;transform:rotate(-2deg)}
+#start .sub{margin:12px auto 0;max-width:340px;font-size:16px;color:#1f3150}
+#start label{display:block;text-align:left;font-weight:700;margin:16px 0 6px}
+#name{width:100%;min-height:54px;padding:0 14px;font:17px Rubik,sans-serif;color:var(--ink)}
+#start .btn{margin-top:14px}
+.how{margin-top:14px;text-align:left;padding:12px 14px;font-size:15px}
+.how b{font-family:"Russo One",Rubik,sans-serif;font-weight:400}
+.how ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section id="start" class="wrap">
+  <div class="top"><span class="lesson" data-t="lesson"></span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="scene" id="sceneStart"></div>
+  <label for="name" data-t="name"></label>
+  <input id="name" class="blk" maxlength="24" autocomplete="given-name">
+  <button class="btn go" id="go" data-t="play"></button>
+  <div class="how blk"><b data-t="howT"></b><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ul></div>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<style>
+.hud{display:flex;align-items:center;gap:8px;font:800 15px Rubik,sans-serif}
+.hud .pill{padding:5px 10px;border:3px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--line)}
+.hud .coin{background:var(--yel)}
+.hud .lang{margin-left:auto}
+#qcard{margin-top:12px;padding:14px 14px 16px}
+.tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:8px;background:var(--vio);color:#fff;font:800 13px Rubik,sans-serif}
+.tag.boss{background:var(--red)}
+#q{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+#code{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#1d2433;color:#f2f6ff;font:16px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word}
+#code .s{color:#ffd23f}#code .f{color:#6fd3ff}#code .n{color:#7dff9e}
+#opts{display:grid;gap:10px;margin-top:12px}
+#opts.two{grid-template-columns:1fr 1fr}#opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}#opts.three .opt{text-align:center;font-size:20px}
+.opt{min-height:60px;padding:10px 14px;text-align:left;font:700 18px Rubik,sans-serif;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.opt.code{font:700 17px "JetBrains Mono",monospace}
+#opts.two .opt,#opts.three .opt{text-align:center}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt.right{background:#c9ffd9;border-color:#0d7a3a;box-shadow:0 5px 0 #0d7a3a}
+.opt.wrong{background:#ffd1d1;border-color:#b42020;box-shadow:0 5px 0 #b42020}
+.opt.dim{opacity:.45}
+.hintrow{display:flex;justify-content:flex-end;margin-top:10px}
+#hintBtn{min-height:44px;padding:0 14px;border:3px solid var(--line);border-radius:12px;background:var(--yel);box-shadow:0 4px 0 var(--line);font:800 15px Rubik,sans-serif}
+#hint{margin-top:10px;padding:10px 14px;background:#fff8d6;border:3px dashed var(--line);border-radius:12px;font-size:16px}
+#fb{margin-top:12px;padding:14px;animation:pop .25s}
+#fb.ok{background:#e8ffef}#fb.no{background:#fff0f0}
+#fb h3{margin:0;font:22px "Russo One",Rubik,sans-serif;font-weight:400}
+#fb p{margin:6px 0 12px;font-size:16px}
+#fb code{font:15px "JetBrains Mono",monospace;background:#1d2433;color:#ffd23f;border-radius:6px;padding:1px 6px}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.plus{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font:30px "Russo One",sans-serif;color:var(--yel);-webkit-text-stroke:2px var(--line);pointer-events:none;animation:up 1s forwards;z-index:9}
+@keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
+</style>
+<section id="game" class="wrap hide">
+  <div class="hud"><span class="pill" id="stage"></span><span class="pill coin" id="coins">0</span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <div class="scene" id="sceneGame"></div>
+  <div class="blk" id="qcard"><span class="tag" id="tag"></span><p id="q"></p><pre id="code"></pre></div>
+  <div id="opts"></div>
+  <div class="hintrow" id="hintrow"><button id="hintBtn" data-t="hintBtn"></button></div>
+  <div id="hint" class="hide"></div>
+  <div id="fb" class="blk hide"><h3 id="fbt"></h3><p id="why"></p><button class="btn go" id="next"></button></div>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<style>
+#end{text-align:center}
+#end h2{margin:6px 0 0;font-size:clamp(28px,8.5vw,38px);line-height:1.05;color:#fff;-webkit-text-stroke:2px var(--line);text-shadow:0 4px 0 var(--line)}
+#who{margin:6px 0 0;font-weight:700;color:#1f3150}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.stats div{padding:10px}
+.stats strong{display:block;font:30px "Russo One",sans-serif;font-weight:400}
+.stats span{font-size:14px;color:var(--mute)}
+#badge{margin:4px 0 10px;padding:12px 14px;text-align:left;font-size:16px}
+#badge b{font-family:"Russo One",sans-serif;font-weight:400}
+#tips{margin-bottom:12px;padding:12px 14px;text-align:left;font-size:15px}
+#tips h3{margin:0 0 4px;font:18px "Russo One",sans-serif;font-weight:400}
+#tips ul{margin:0;padding-left:20px}
+#end .btn+.btn{margin-top:12px}
+.shot{font-size:14px;color:#1f3150;margin:12px 0 0}
+</style>
+<section id="end" class="wrap hide">
+  <div class="top"><span></span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <h2 id="rank"></h2>
+  <p id="who"></p>
+  <div class="scene" id="sceneEnd"></div>
+  <div class="stats"><div class="blk"><strong id="ok"></strong><span data-t="correct"></span></div><div class="blk"><strong id="cn"></strong><span data-t="coinsL"></span></div></div>
+  <div id="badge" class="blk"></div>
+  <div id="tips" class="blk"></div>
+  <button class="btn go" id="redo" data-t="redo"></button>
+  <button class="btn alt" id="again" data-t="again"></button>
+  <p class="shot" data-t="shot"></p>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<script>
+{
+const DATA={"title": {"uk": "Code Obby: Привіт, Python!", "en": "Code Obby: Hello, Python!"}, "lesson": {"uk": "Модуль 1 · Урок 1", "en": "Module 1 · Lesson 1"}, "sub": {"uk": "Пройди смугу перешкод з 10 платформ. Кожна правильна відповідь — стрибок уперед!", "en": "Beat a 10-platform obstacle course. Every right answer is a jump forward!"}, "q": [{"tag": {"uk": "Розминка", "en": "Warm-up"}, "q": {"uk": "Python — це…", "en": "Python is…"}, "o": [{"uk": "мова програмування", "en": "a programming language"}, {"uk": "тільки змія", "en": "just a snake"}, {"uk": "комп'ютерна гра", "en": "a video game"}], "a": 0, "hint": {"uk": "На Python пишуть програми.", "en": "People write programs in Python."}, "why": {"uk": "Python — це <b>мова програмування</b>: мова, якою ми даємо команди комп'ютеру.", "en": "Python is a <b>programming language</b>: a language we use to give commands to a computer."}, "tip": {"uk": "Python — мова програмування.", "en": "Python is a programming language."}}, {"tag": {"uk": "Історія", "en": "History"}, "q": {"uk": "Хто створив мову Python?", "en": "Who created Python?"}, "o": [{"uk": "Гвідо ван Россум", "en": "Guido van Rossum"}, {"uk": "Білл Гейтс", "en": "Bill Gates"}, {"uk": "Ілон Маск", "en": "Elon Musk"}], "a": 0, "hint": {"uk": "Його ім'я починається на «Гвідо».", "en": "His first name is Guido."}, "why": {"uk": "Python створив <b>Гвідо ван Россум</b>. Перша версія вийшла в 1991 році.", "en": "Python was created by <b>Guido van Rossum</b>. The first version came out in 1991."}, "tip": {"uk": "Автор Python — Гвідо ван Россум.", "en": "Python's author is Guido van Rossum."}}, {"tag": {"uk": "Слово дня", "en": "Word of the day"}, "q": {"uk": "Алгоритм — це…", "en": "An algorithm is…"}, "o": [{"uk": "кроки по порядку, щоб досягти мети", "en": "steps in order to reach a goal"}, {"uk": "назва комп'ютера", "en": "the name of a computer"}, {"uk": "помилка в програмі", "en": "a bug in a program"}], "a": 0, "hint": {"uk": "Як рецепт: спочатку одне, потім інше.", "en": "Like a recipe: first one thing, then the next."}, "why": {"uk": "Алгоритм — це <b>послідовність дій</b>. Як інструкція, як пройти обі: стрибок, біг, ще стрибок.", "en": "An algorithm is a <b>sequence of steps</b>. Like instructions to beat an obby: jump, run, jump again."}, "tip": {"uk": "Алгоритм — кроки по порядку.", "en": "An algorithm is steps in order."}}, {"tag": {"uk": "Команда", "en": "Command"}, "q": {"uk": "Яка команда показує текст на екрані?", "en": "Which command shows text on the screen?"}, "o": ["print()", "input()", "show()"], "a": 0, "mono": 1, "hint": {"uk": "Англійською «друкувати».", "en": "It means “to print”."}, "why": {"uk": "<code>print()</code> виводить на екран усе, що ми попросимо.", "en": "<code>print()</code> shows on screen whatever we ask."}, "tip": {"uk": "print() — показує текст на екрані.", "en": "print() shows text on the screen."}}, {"tag": {"uk": "Текст", "en": "Text"}, "q": {"uk": "Як правильно записати текст у Python?", "en": "How do we write text in Python?"}, "o": [{"uk": "у лапках", "en": "in quotes"}, {"uk": "без лапок", "en": "without quotes"}], "a": 0, "hint": {"uk": "Ось так: \"Привіт\"", "en": "Like this: \"Hello\""}, "why": {"uk": "Текст завжди пишемо <b>в лапках</b>: <code>\"Привіт\"</code>. Без лапок буде помилка.", "en": "Text always goes <b>in quotes</b>: <code>\"Hello\"</code>. Without quotes you get an error."}, "tip": {"uk": "Текст — завжди в лапках.", "en": "Text always goes in quotes."}}, {"tag": {"uk": "Що виведе?", "en": "What's printed?"}, "q": {"uk": "Що покаже програма?", "en": "What will the program show?"}, "code": "print(\"Hello world!\")", "o": ["Hello world!", "print", "\"Hello world!\""], "a": 0, "mono": 1, "hint": {"uk": "Лапки на екран не виводяться.", "en": "Quotes are not shown on screen."}, "why": {"uk": "print показує текст <b>без лапок</b>: Hello world!", "en": "print shows the text <b>without quotes</b>: Hello world!"}, "tip": {"uk": "print показує текст без лапок.", "en": "print shows text without the quotes."}}, {"tag": {"uk": "Математика", "en": "Math"}, "q": {"uk": "Що покаже програма?", "en": "What will the program show?"}, "code": "print(10 + 5)", "o": ["15", "105", "10 + 5"], "a": 0, "mono": 1, "hint": {"uk": "Python сам рахує приклад.", "en": "Python does the math for you."}, "why": {"uk": "Python порахує 10 + 5 і покаже <b>15</b>.", "en": "Python calculates 10 + 5 and shows <b>15</b>."}, "tip": {"uk": "print може рахувати: print(10 + 5) → 15.", "en": "print can do math: print(10 + 5) → 15."}}, {"tag": {"uk": "Магія тексту", "en": "Text magic"}, "q": {"uk": "Що покаже програма?", "en": "What will the program show?"}, "code": "print(\"Hi!\" * 3)", "o": ["Hi!Hi!Hi!", "Hi!3", "Hi! * 3"], "a": 0, "mono": 1, "hint": {"uk": "* повторює текст.", "en": "* repeats text."}, "why": {"uk": "<code>*</code> з текстом <b>повторює</b> його: тричі Hi!", "en": "<code>*</code> with text <b>repeats</b> it: Hi! three times."}, "tip": {"uk": "Текст * число — повторює текст.", "en": "Text * number repeats the text."}}, {"tag": {"uk": "Магія тексту", "en": "Text magic"}, "q": {"uk": "Що покаже програма?", "en": "What will the program show?"}, "code": "print(\"A\" + \"B\")", "o": ["AB", "A+B", {"uk": "Помилку", "en": "An error"}], "a": 0, "mono": 1, "hint": {"uk": "+ склеює текст.", "en": "+ glues text together."}, "why": {"uk": "<code>+</code> з текстом <b>склеює</b> його: AB.", "en": "<code>+</code> with text <b>glues</b> it together: AB."}, "tip": {"uk": "Текст + текст — склеює.", "en": "Text + text glues them together."}}, {"tag": {"uk": "Бос-рівень", "en": "Boss stage"}, "boss": 1, "q": {"uk": "Яка програма правильна?", "en": "Which program is correct?"}, "code": {"uk": "А)\nprint(\"Привіт\")\nprint(\"Світ\")\n\nБ)\nprint(\"Привіт\")\n  print(\"Світ\")", "en": "A)\nprint(\"Hi\")\nprint(\"World\")\n\nB)\nprint(\"Hi\")\n  print(\"World\")"}, "o": [{"uk": "А", "en": "A"}, {"uk": "Б", "en": "B"}], "a": 0, "hint": {"uk": "Подивись на пробіли перед print.", "en": "Look at the spaces before print."}, "why": {"uk": "Усі команди пишемо <b>з одного рівня</b>, без зайвих пробілів на початку. У варіанті Б зайвий відступ — це помилка.", "en": "All commands start <b>at the same level</b>, with no extra spaces. Option B has an extra indent — that's an error."}, "tip": {"uk": "Команди — з одного рівня, без зайвих відступів.", "en": "Commands start at the same level, no extra indent."}}]};
+const UI={
+ uk:{play:"ГРАТИ",name:"Як тебе звати?",namePh:"Твоє ім'я",howT:"Як грати",how1:"Відповідай на питання — герой стрибає на наступну платформу.",how2:"Помилка — падіння в лаву, але ти повертаєшся на чекпоінт.",how3:"Не знаєш? Натисни «Підказка».",
+  stage:"Рівень",hintBtn:"💡 Підказка",next:"Стрибок далі!",fin:"До фінішу!",right:["Так! Стрибок!","Супер!","Есть! Рівень пройдено!","Класно!"],wrong:["Ой! Лава!","Ох, падіння!","Майже! Спробуй далі"],
+  hint:"Підказка",why:"Пояснення:",T:"Правда",F:"Неправда",correct:"правильних",coinsL:"монет",redo:"Повторити помилки",again:"Пройти ще раз",shot:"Зроби скриншот і надішли вчителю 📸",
+  rank3:"Обі пройдено!",rank2:"Майже чемпіон!",rank1:"Гарний старт!",rank0:"Спробуй ще раз!",tipsT:"Що повторити",tipsNone:"Без жодної помилки! Ти готовий до наступного рівня.",
+  badge:"<b>🎮 Крок до своєї гри.</b> Усі ігри — і в Roblox теж — створені кодом. Кожен урок Python наближає тебе до власної гри!",checkpoint:"Чекпоінт",finish:"ФІНІШ"},
+ en:{play:"PLAY",name:"What's your name?",namePh:"Your name",howT:"How to play",how1:"Answer a question — your hero jumps to the next platform.",how2:"Wrong answer — you fall into lava, but respawn at the checkpoint.",how3:"Not sure? Tap “Hint”.",
+  stage:"Stage",hintBtn:"💡 Hint",next:"Jump on!",fin:"To the finish!",right:["Yes! Jump!","Awesome!","Stage cleared!","Nice!"],wrong:["Oops! Lava!","Oh no, a fall!","Almost! Keep going"],
+  hint:"Hint",why:"Why:",T:"True",F:"False",correct:"correct",coinsL:"coins",redo:"Retry mistakes",again:"Play again",shot:"Take a screenshot and send it to your teacher 📸",
+  rank3:"Obby complete!",rank2:"Almost a champion!",rank1:"Good start!",rank0:"Try again!",tipsT:"What to review",tipsNone:"Zero mistakes! You're ready for the next level.",
+  badge:"<b>🎮 A step toward your own game.</b> Every game — Roblox ones too — is built with code. Each Python lesson brings you closer to making your own!",checkpoint:"Checkpoint",finish:"FINISH"}
+};
+let L="uk";try{const sv=localStorage.getItem("obbyLang");if(sv)L=sv}catch(e){}
+if(L!=="uk"&&L!=="en")L="uk";
+const Qs=DATA.q,N=Qs.length;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hl=c=>esc(c).replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/\b(print|input)\b(?=\()/g,'<span class="f">$1</span>').replace(/\b(\d+)\b(?![^<]*<\/span>)/g,'<span class="n">$1</span>');
+const tx=o=>typeof o==="object"&&o?o[L]:o;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=["#ff7a2f","#2fcf6a","#7a5cff","#ff4fa3","#3aa0ff","#ffd23f"];
+const SP=92,PY=120;
+
+function hero(){return `<g class="hero"><g class="idle">
+ <rect x="-11" y="-12" width="9" height="16" fill="#3a3f8c" stroke="#1d2433" stroke-width="2"/><rect x="2" y="-12" width="9" height="16" fill="#3a3f8c" stroke="#1d2433" stroke-width="2"/>
+ <rect x="-14" y="-38" width="28" height="27" rx="3" fill="#ff7a2f" stroke="#1d2433" stroke-width="2"/><rect x="-22" y="-36" width="8" height="20" rx="2" fill="#ff7a2f" stroke="#1d2433" stroke-width="2"/><rect x="14" y="-36" width="8" height="20" rx="2" fill="#ff7a2f" stroke="#1d2433" stroke-width="2"/>
+ <rect x="-12" y="-62" width="24" height="24" rx="4" fill="#ffcf9e" stroke="#1d2433" stroke-width="2"/>
+ <rect x="-13" y="-66" width="26" height="9" rx="2" fill="#7a5cff" stroke="#1d2433" stroke-width="2"/><rect x="8" y="-61" width="11" height="4" rx="1" fill="#7a5cff" stroke="#1d2433" stroke-width="1.5"/>
+ <rect x="-7" y="-52" width="4" height="5" fill="#1d2433"/><rect x="3" y="-52" width="4" height="5" fill="#1d2433"/><path d="M-5 -44 Q0 -40 5 -44" stroke="#1d2433" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>`}
+function plat(i,last){
+ const x=i*SP,y=PY-(i%3)*12,c=COLORS[i%COLORS.length];
+ const studs=[0,1,2].map(k=>`<rect x="${x-22+k*16}" y="${y-5}" width="10" height="5" rx="1" fill="${c}" stroke="#1d2433" stroke-width="1.5"/>`).join("");
+ const flag=last?`<rect x="${x+14}" y="${y-62}" width="4" height="62" fill="#1d2433"/><path d="M${x+18} ${y-62} h26 l-6 9 6 9 h-26z" fill="#ffd23f" stroke="#1d2433" stroke-width="2"/><text x="${x+31}" y="${y-49}" font-family="Russo One,sans-serif" font-size="7" text-anchor="middle" fill="#1d2433">${UI[L].finish}</text>`:(i>0&&i%4===0?`<rect x="${x+16}" y="${y-30}" width="3" height="30" fill="#1d2433"/><path d="M${x+19} ${y-30} h14 v10 h-14z" fill="#2fcf6a" stroke="#1d2433" stroke-width="1.5"/>`:"");
+ return `<g class="plat" data-i="${i}">${studs}<rect x="${x-28}" y="${y}" width="56" height="22" rx="3" fill="${c}" stroke="#1d2433" stroke-width="3"/><rect x="${x-28}" y="${y+16}" width="56" height="6" fill="rgba(0,0,0,.18)"/>${flag}</g>`;
+}
+function buildScene(el,id,cur){
+ const plats=Array.from({length:N+1},(_,i)=>plat(i,i===N)).join("");
+ el.innerHTML=`<svg viewBox="0 0 400 190" aria-hidden="true">
+ <g fill="#fff" stroke="#1d2433" stroke-width="2"><rect x="30" y="20" width="50" height="14" rx="3"/><rect x="44" y="10" width="24" height="12" rx="3"/><rect x="290" y="34" width="62" height="14" rx="3"/><rect x="306" y="24" width="28" height="12" rx="3"/></g>
+ <g id="${id}w" style="transform:translateX(${90-cur*SP}px)">${plats}<g id="${id}h" style="transform:translate(${cur*SP}px,${PY-(cur%3)*12}px)"><g class="body">${hero()}</g></g></g>
+ <rect x="0" y="158" width="400" height="32" fill="#ff5a1f"/><path d="M0 158 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="#ff8a1f" stroke="#1d2433" stroke-width="2"/>
+ <g fill="#ffd23f"><rect x="60" y="170" width="6" height="6"/><rect x="190" y="176" width="5" height="5"/><rect x="320" y="168" width="6" height="6"/></g></svg>`;
+ const w=el.querySelector(`#${id}w`);w.style.transition="transform .7s cubic-bezier(.45,1.4,.5,1)";
+ el.querySelector(`#${id}h`).style.transition="transform .7s cubic-bezier(.45,1.4,.5,1)";
+}
+function moveTo(el,id,cur,mode){
+ const w=el.querySelector(`#${id}w`),h=el.querySelector(`#${id}h`),b=h.querySelector(".body");
+ b.classList.remove("jump","fall","spawn");void b.getBoundingClientRect();
+ if(mode==="fall"){b.classList.add("fall");setTimeout(()=>{b.classList.remove("fall");void b.getBoundingClientRect();b.classList.add("spawn")},1150);return}
+ w.style.transform=`translateX(${90-cur*SP}px)`;h.style.transform=`translate(${cur*SP}px,${PY-(cur%3)*12}px)`;
+ if(mode==="jump")b.classList.add("jump");
+}
+
+let order=[],pos=0,lvl=0,coins=0,streak=0,res={},name="",ac=null,screen="start",answered=null;
+function t(k){return UI[L][k]}
+function applyLang(){
+ document.documentElement.lang=L==="uk"?"uk":"en";document.title=tx(DATA.title);
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;e.innerHTML=UI[L][k]!==undefined?UI[L][k]:tx(DATA[k])});
+ $("#name").placeholder=t("namePh");
+ document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.dataset.l===L);b.setAttribute("aria-pressed",b.dataset.l===L)});
+ buildScene($("#sceneStart"),"s",0);
+ if(screen==="game"){buildScene($("#sceneGame"),"g",lvl);render(true)}
+ if(screen==="end")finish(true);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("obbyLang",L)}catch(e){}applyLang()});
+
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const s=ac.currentTime;o.type="square";
+ if(ok){o.frequency.setValueAtTime(523,s);o.frequency.setValueAtTime(784,s+.08);o.frequency.setValueAtTime(1046,s+.16)}else{o.frequency.setValueAtTime(220,s);o.frequency.exponentialRampToValueAtTime(90,s+.35)}
+ g.gain.setValueAtTime(.06,s);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.start(s);o.stop(s+.4)}catch(e){}}
+function show(id){screen=id;for(const s of["start","game","end"])$("#"+s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
+function hud(){$("#stage").textContent=`${t("stage")} ${lvl}/${N}`;$("#coins").textContent="🪙 "+coins}
+
+function start(list,keep){order=list;pos=0;streak=0;if(!keep){lvl=0;coins=0;res={}}show("game");buildScene($("#sceneGame"),"g",lvl);render()}
+function render(keepAnswer){
+ const q=Qs[order[pos]];hud();
+ const tg=$("#tag");tg.textContent=tx(q.tag);tg.className="tag"+(q.boss?" boss":"");
+ $("#q").textContent=tx(q.q);
+ const c=$("#code"),code=tx(q.code);c.classList.toggle("hide",!code);c.innerHTML=code?hl(code):"";
+ if(!keepAnswer||!q._items)q._items=q.tf?[[0],[1]]:shuf(q.o.map((_,i)=>[i]));
+ const box=$("#opts");const short=!q.tf&&q.o.every(o=>String(tx(o)).length<=9);box.className=short?"three":(q.tf||q.o.length===2)?"two":"";
+ box.innerHTML=q._items.map(([i])=>{const label=q.tf?(i===0?t("T"):t("F")):tx(q.o[i]);return `<button class="opt${q.mono?" code":""}" data-i="${i}">${esc(label)}</button>`}).join("");
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,+b.dataset.i));
+ $("#hint").classList.add("hide");$("#hint").innerHTML="<b>"+t("hint")+":</b> "+tx(q.hint);
+ $("#hintrow").classList.remove("hide");$("#fb").classList.add("hide");
+ if(keepAnswer&&answered!==null){const ab=box.querySelector(`.opt[data-i="${answered}"]`);if(ab)mark(ab,answered,true)}
+}
+function mark(btn,i,silent){
+ const q=Qs[order[pos]],ok=i===q.a;
+ $("#opts").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const j=+b.dataset.i;if(j===q.a)b.classList.add("right");else if(b!==btn)b.classList.add("dim")});
+ if(!ok)btn.classList.add("wrong");
+ $("#hintrow").classList.add("hide");
+ const f=$("#fb");f.className="blk "+(ok?"ok":"no");
+ $("#fbt").textContent=silent?(ok?t("right")[0]:t("wrong")[0]):(ok?t("right")[Math.random()*4|0]:t("wrong")[Math.random()*3|0]);
+ $("#why").innerHTML="<b>"+t("why")+"</b> "+tx(q.why);
+ $("#next").textContent=pos===order.length-1?t("fin"):t("next");
+ return ok;
+}
+function pick(btn,i){
+ answered=i;const qi=order[pos],q=Qs[qi],ok=mark(btn,i);res[qi]=ok;beep(ok);
+ if(ok){streak++;lvl=Math.min(N,lvl+1);const add=10+(streak>1?5:0)+(q.boss?20:0);coins+=add;plus("+"+add+" 🪙");moveTo($("#sceneGame"),"g",lvl,"jump")}
+ else{streak=0;moveTo($("#sceneGame"),"g",lvl,"fall");try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+ hud();setTimeout(()=>$("#fb").scrollIntoView({behavior:"smooth",block:"nearest"}),100);
+}
+function plus(s){const p=document.createElement("div");p.className="plus";p.textContent=s;document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+$("#hintBtn").onclick=()=>$("#hint").classList.toggle("hide");
+$("#next").onclick=()=>{answered=null;pos++;if(pos<order.length){render();window.scrollTo({top:0,behavior:"smooth"})}else finish()};
+
+function finish(again){
+ const n=Qs.filter((_,i)=>res[i]).length,miss=Qs.map((_,i)=>i).filter(i=>!res[i]);
+ const st=n>=N-1?3:n>=Math.ceil(N*.6)?2:n>=3?1:0;
+ $("#rank").textContent=t("rank"+st);
+ $("#who").textContent=(name?name+" · ":"")+tx(DATA.lesson);
+ $("#ok").textContent=n+" / "+N;$("#cn").textContent="🪙 "+coins;
+ $("#badge").innerHTML=t("badge");
+ $("#tips").innerHTML=miss.length?`<h3>${t("tipsT")}</h3><ul>${miss.map(i=>`<li>${tx(Qs[i].tip)}</li>`).join("")}</ul>`:`<h3>⭐</h3><p style="margin:0">${t("tipsNone")}</p>`;
+ $("#redo").classList.toggle("hide",!miss.length);
+ if(!again)show("end");
+ buildScene($("#sceneEnd"),"e",lvl);
+}
+$("#go").onclick=()=>{name=$("#name").value.trim();start(Qs.map((_,i)=>i))};
+$("#name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+$("#redo").onclick=()=>start(Qs.map((_,i)=>i).filter(i=>!res[i]),true);
+$("#again").onclick=()=>start(Qs.map((_,i)=>i));
+applyLang();
+}
+</script>
+</body>
+</html>

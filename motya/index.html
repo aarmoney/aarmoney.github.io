@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мотя летить до світла</title>
+<meta name="claude:search" content="Мобільна гра-тест з Python для дітей про цикл while, break і continue: неоновий мотилько Мотя летить нічним містом до ліхтаря, і кожна правильна відповідь піднімає його на сходинку вище, а помилка — порив вітру. 12 питань з поясненнями простими словами, бали-світлячки, зірки на фініші. Неоновий нічний стиль зі скляними кнопками, схожий на аркадну вікторину.">
+<meta property="og:title" content="Мотя летить до світла — тест з Python">
+<meta property="og:description" content="Гра-тест на 5 хвилин: цикл while, break і continue. Допоможи Моті долетіти до ліхтаря!">
+<link rel="icon" href="../favicon.svg">
+<meta name="theme-color" content="#0b0518">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6ecff;--mute:#c9b4e8;--pink:#ff4fd8;--vio:#8f6bff;--gold:#ffe39a;--ok:#7dffc0;--bad:#ff6b8a;--card:rgba(14,6,32,.72)}
+*{box-sizing:border-box;min-width:0}
+html{background:#0b0518}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0b0518 0%,#1d0a3c 45%,#2e0d47 78%,#0d0519 100%) fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;left:-20%;right:-20%;bottom:0;height:200px;background:radial-gradient(ellipse at 50% 100%,rgba(143,107,255,.45),transparent 65%);pointer-events:none;z-index:-1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:22px 18px 20px;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+.card{background:var(--card);border:1px solid rgba(255,79,216,.5);box-shadow:0 0 22px rgba(255,79,216,.2);border-radius:22px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(143,107,255,.45),0 6px 18px rgba(143,107,255,.3)}
+.btn{display:block;width:100%;min-height:56px;border-radius:28px;font:800 17px Unbounded,sans-serif;color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.gold{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -10px 16px rgba(255,211,107,.55),0 0 22px rgba(255,211,107,.3)}
+.mono{font-family:"JetBrains Mono",monospace}
+.glow{color:#fff4d6;text-shadow:0 0 10px #ffd36b,0 0 30px #b02cff}
+.sig{margin:auto 0 0;padding-top:18px;text-align:center;font:12px "JetBrains Mono",monospace;color:var(--mute);opacity:.85}
+.sig b{color:var(--ink)}.sig i{display:inline-block;width:6px;height:12px;margin-left:2px;vertical-align:-2px;background:var(--pink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scene{position:relative;width:100%}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+#moth,#moth2,#moth3{transition:transform .9s cubic-bezier(.4,1.3,.5,1)}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.flap{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.82)}}
+.gust path{stroke-dasharray:160;stroke-dashoffset:160;animation:gust 1.1s ease-out forwards}
+@keyframes gust{60%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-160;opacity:0}}
+.shake{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(14deg) translateX(10px)}75%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<style>
+#start{text-align:center}
+#start .pre{margin:0;font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
+#start h1{margin:8px 0 6px;font:800 clamp(28px,8.5vw,36px)/1.08 Unbounded,sans-serif}
+#start .sub{margin:0 auto;max-width:320px;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 14px}
+.chips span{border-radius:99px;padding:6px 12px;font:500 12px "JetBrains Mono",monospace}
+#start label{display:block;text-align:left;font-weight:500;font-size:14px;margin-bottom:6px}
+#name{width:100%;min-height:50px;border-radius:18px;padding:0 16px;font:16px Rubik,sans-serif;color:var(--ink);margin-bottom:12px}
+#name::placeholder{color:#9d8cc0}
+.cheat{margin-top:14px;text-align:left;border-radius:20px;padding:2px 16px}
+.cheat summary{cursor:pointer;font:700 14px "JetBrains Mono",monospace;padding:12px 0;min-height:44px;list-style:none}
+.cheat summary::after{content:"+";float:right;color:var(--pink)}
+.cheat[open] summary::after{content:"−"}
+.cheat dt{font:700 14px "JetBrains Mono",monospace;color:var(--pink);margin-top:10px}
+.cheat dd{margin:2px 0 0;font-size:14px}
+.cheat dl{margin:0 0 12px}
+</style>
+<section id="start" class="wrap">
+  <p class="pre"><span style="color:var(--pink)">while</span> not біля_світла:</p>
+  <h1 class="glow">Мотя летить до світла</h1>
+  <p class="sub">Кожна правильна відповідь — ще один оберт циклу, і Мотя підлітає вище.</p>
+  <div class="scene" id="sceneStart"></div>
+  <div class="chips"><span class="card">12 висот</span><span class="card">≈ 5 хвилин</span><span class="card">М2 · Урок 5</span></div>
+  <label for="name">Як тебе звати?</label>
+  <input id="name" class="card" maxlength="24" placeholder="Ім'я та прізвище" autocomplete="given-name">
+  <button class="btn glass gold" id="go">Летіти</button>
+  <details class="cheat card">
+    <summary>Шпаргалка за 1 хвилину</summary>
+    <dl>
+      <dt>while умова:</dt><dd>«Поки умова True — повторюй». Умова перевіряється перед кожним повтором.</dd>
+      <dt>умова стала False</dt><dd>Цикл завершується, програма йде далі.</dd>
+      <dt>while True:</dt><dd>Нескінченний цикл. Обережно! Зупинити можна через break.</dd>
+      <dt>break</dt><dd>Миттєво зупиняє весь цикл.</dd>
+      <dt>continue</dt><dd>Пропускає лише цей крок і переходить до наступного.</dd>
+      <dt>n -= 1</dt><dd>Не забувай змінювати змінну в умові, інакше цикл не зупиниться.</dd>
+    </dl>
+  </details>
+  <p class="sig"><a href="../" style="color:inherit;text-decoration:none">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></a></p>
+</section>
+
+<!-- GAME -->
+<style>
+.hud{display:flex;justify-content:space-between;align-items:center;font:700 13px "JetBrains Mono",monospace}
+.hud .pts{color:var(--gold)}
+.bar{height:6px;margin-top:8px;border-radius:3px;background:rgba(200,180,255,.2)}
+.bar div{height:6px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--vio),var(--gold));box-shadow:0 0 10px #ffd36b;transition:width .6s}
+.tag{margin:0 0 6px;font:700 12px "JetBrains Mono",monospace;color:var(--pink)}
+.tag.boss{color:var(--gold)}
+#q{margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.3}
+#qbox{padding:14px 16px}
+#code{margin:0;font:14.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+#code .k{color:var(--pink);font-weight:700}#code .s{color:#ffd0a8}#code .f{color:#a8c4ff}#code .c{color:#8f7fb3}
+#code .gap{display:inline-block;min-width:22px;border-bottom:3px solid var(--gold);color:var(--gold);text-align:center;animation:blink 1s infinite}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#opts.one{grid-template-columns:1fr}
+.opt{min-height:56px;border-radius:20px;padding:10px 12px;font:700 15px "JetBrains Mono",monospace;color:var(--ink);transition:transform .1s,opacity .2s}
+.opt.txt{font:600 15px Rubik,sans-serif}
+.opt:active{transform:scale(.97)}
+.opt.right{border-color:var(--ok);box-shadow:0 0 16px rgba(125,255,192,.5),inset 0 -8px 14px rgba(125,255,192,.25)}
+.opt.wrong{border-color:var(--bad);box-shadow:0 0 16px rgba(255,107,138,.6),inset 0 -8px 14px rgba(255,107,138,.3)}
+.opt.dim{opacity:.35}
+#fb{margin-top:12px;padding:14px 16px;border-radius:22px;animation:up .3s}
+#fb.ok{background:rgba(14,40,32,.8);border:1px solid var(--ok);box-shadow:0 0 22px rgba(125,255,192,.25)}
+#fb.no{background:rgba(40,20,70,.8);border:1px solid #bfe3ff;box-shadow:0 0 22px rgba(191,227,255,.3)}
+#fb h3{margin:0;font:800 16px Unbounded,sans-serif}
+#fb p{margin:6px 0 12px;font-size:14.5px;color:#e6dcf7}
+#fb code{font-family:"JetBrains Mono",monospace;font-size:13.5px;background:rgba(255,255,255,.08);border-radius:6px;padding:0 4px}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.pop{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);font:800 26px "JetBrains Mono",monospace;color:var(--gold);text-shadow:0 0 14px #ffd36b;pointer-events:none;animation:pop .9s forwards;z-index:9}
+@keyframes pop{to{transform:translate(-50%,-150%);opacity:0}}
+</style>
+<section id="game" class="wrap hide">
+  <div class="hud"><span id="hgt">Висота 0 / 12</span><span id="qn">Питання 1 / 12</span><span class="pts" id="pts">✦ 0</span></div>
+  <div class="bar"><div id="barf"></div></div>
+  <div class="scene" id="sceneGame"></div>
+  <div class="card" id="qbox">
+    <p class="tag" id="tag"></p>
+    <p id="q"></p>
+    <pre id="code"></pre>
+  </div>
+  <div id="opts"></div>
+  <div id="fb" class="hide"><h3 id="fbt"></h3><p id="why"></p><button class="btn glass" id="next">Летіти далі</button></div>
+  <p class="sig"><a href="../" style="color:inherit;text-decoration:none">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></a></p>
+</section>
+
+<!-- FINISH -->
+<style>
+#end{text-align:center}
+#end .pre{margin:0;font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
+#end h2{margin:8px 0 2px;font:800 clamp(26px,8vw,34px)/1.1 Unbounded,sans-serif}
+#who{margin:0;color:var(--mute);font-size:14px}
+#stars{font-size:40px;letter-spacing:8px;color:rgba(200,180,255,.3)}
+#stars b{color:var(--gold);text-shadow:0 0 12px #ffd36b;font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.stats div{padding:12px;border-radius:20px}
+.stats strong{display:block;font:800 26px "JetBrains Mono",monospace}
+.stats span{font-size:13px;color:var(--mute)}
+#tips{text-align:left;padding:12px 16px;border-radius:20px;margin-bottom:12px}
+#tips h3{margin:0 0 4px;font:700 14px "JetBrains Mono",monospace}
+#tips ul{margin:0;padding-left:18px;font-size:14px;color:#e6dcf7}
+#end .btn+.btn{margin-top:10px}
+.btn.plain{background:none;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.shot{color:var(--mute);font-size:13px;margin:12px 0 0}
+</style>
+<section id="end" class="wrap hide">
+  <p class="pre">break <span style="color:var(--pink)" id="endc"># Мотя біля світла!</span></p>
+  <h2 class="glow" id="rank"></h2>
+  <p id="who"></p>
+  <div class="scene" id="sceneEnd" style="margin-top:22px"></div>
+  <div id="stars"></div>
+  <div class="stats"><div class="card"><strong id="ok"></strong><span>правильних</span></div><div class="card"><strong id="score"></strong><span>світлячків</span></div></div>
+  <div id="tips" class="card"></div>
+  <button class="btn glass gold" id="redo">Повторити помилки</button>
+  <button class="btn plain" id="again">Пройти все спочатку</button>
+  <p class="shot">Зроби скриншот цього екрана й надішли вчителю.</p>
+  <p class="sig"><a href="../" style="color:inherit;text-decoration:none">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></a></p>
+</section>
+
+<script>
+{
+const Q=[
+{tag:"Розминка",q:"Як перекладається слово while?",o:["поки","якщо","інакше","для"],a:0,txt:1,
+ why:"<code>while</code> означає «<b>поки</b>». Тому цикл читається так: «поки умова правильна — повторюй».",tip:"while = «поки»."},
+{tag:"Що це?",q:"Що робить цикл while?",o:["Повторює код, поки умова True","Виконує код тільки один раз","Перевіряє, чи число парне","Зупиняє програму"],a:0,txt:1,
+ why:"Цикл while <b>повторює</b> команди, поки умова True. Коли умова стає False — повтори закінчуються.",tip:"while повторює код, поки умова True."},
+{tag:"Правда чи ні?",q:"Правда, що while повторює код, поки умова True?",tf:1,a:0,
+ why:"Саме так. Поки умова True — Мотя летить далі. Як тільки умова стала False — цикл завершився.",tip:"Умова True — повторюємо, False — зупиняємось."},
+{tag:"Що виведе?",q:"Що надрукує цей код?",code:'n = 1\nwhile n <= 3:\n    print(n)\n    n += 1',o:["1 2 3","1 2","3 2 1","1"],a:0,
+ why:"n = 1, 2, 3 — усі вони менші або дорівнюють 3, тому друкуються. Коли n стане 4, умова False, і цикл зупиниться.",tip:"Простеж, які значення бере змінна."},
+{tag:"Порахуй",q:"Скільки разів надрукується «Привіт»?",code:'i = 0\nwhile i < 3:\n    print("Привіт")\n    i += 1',o:["3","2","4","0"],a:0,
+ why:"i буде 0, 1, 2 — це <b>3</b> рази. Коли i стає 3, умова <code>3 < 3</code> — False.",tip:"Рахуй кола: 0, 1, 2 — це три повтори."},
+{tag:"Чого не вистачає?",q:"Який символ треба поставити на жовте місце?",code:'n = 3\nwhile n > 0▢\n    print(n)\n    n -= 1',o:[":",";",".","нічого"],a:0,
+ why:"Після умови в <code>while</code> завжди ставимо <b>двокрапку</b>, як і в if. А команди всередині пишемо з відступом.",tip:"Після while умова ставимо двокрапку."},
+{tag:"Що це?",q:"Що таке while True?",o:["Цикл, який повторюється без кінця","Цикл, який виконається 1 раз","Помилка в коді","Цикл рівно на 10 повторів"],a:0,txt:1,
+ why:"Умова <code>True</code> завжди правдива, тому цикл <b>ніколи не зупиниться сам</b>. Це нескінченний цикл.",tip:"while True — нескінченний цикл."},
+{tag:"Команда",q:"Яка команда миттєво зупиняє цикл?",o:["break","continue","print","input"],a:0,
+ why:"<code>break</code> — це «стоп!». Цикл одразу закінчується, і програма йде далі.",tip:"break зупиняє весь цикл."},
+{tag:"Команда",q:"Яка команда пропускає лише один крок циклу?",o:["continue","break","print","stop"],a:0,
+ why:"<code>continue</code> пропускає поточне коло і переходить до наступного. Цикл при цьому продовжує працювати.",tip:"continue пропускає один крок."},
+{tag:"Правда чи ні?",q:"Правда, що break зупиняє весь цикл?",tf:1,a:0,
+ why:"Так, <code>break</code> повністю завершує цикл. Пропускає лише один крок інша команда — <code>continue</code>.",tip:"break — стоп усьому циклу."},
+{tag:"Охоронець пароля",q:"Коли зупиниться цей цикл?",code:'ans = input("Пароль?")\nwhile ans != "ТАК":\n    ans = input("Пароль?")',o:["Коли введуть ТАК","Після 3 спроб","Ніколи","Одразу"],a:0,txt:1,
+ why:"<code>!=</code> означає «не дорівнює». Поки відповідь не «ТАК» — питаємо знову. Ввели ТАК — цикл зупинився.",tip:"Поки пароль неправильний — питаємо ще раз."},
+{tag:"Бос-ліхтар",boss:1,q:"Фінальне питання! Що виведе код?",code:'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1',o:["3 2 1","1 2 3","3 2 1 0","3"],a:0,
+ why:"Починаємо з 3 і щоразу віднімаємо 1: друкуємо 3, 2, 1. Коли n стає 0, умова <code>0 > 0</code> — False, тож 0 не друкується.",tip:"Зворотний відлік: 3 2 1, а 0 вже не друкується."}
+];
+const N=Q.length;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hl=c=>esc(c).replace(/("[^"]*")/g,'<span class="s">$1</span>')
+ .replace(/\b(while|if|else|break|continue|True|False|not)\b(?![^<]*<\/span>)/g,'<span class="k">$1</span>')
+ .replace(/\b(print|input|int)\b(?=\()/g,'<span class="f">$1</span>').replace(/▢/g,'<span class="gap">?</span>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const MOTH=`<g class="flap"><ellipse cx="38" cy="66" rx="36" ry="26" transform="rotate(-28 38 66)" fill="rgba(130,170,255,.38)" stroke="#a8c4ff" stroke-width="2"/><ellipse cx="122" cy="66" rx="36" ry="26" transform="rotate(28 122 66)" fill="rgba(130,170,255,.38)" stroke="#a8c4ff" stroke-width="2"/><ellipse cx="44" cy="108" rx="22" ry="15" transform="rotate(20 44 108)" fill="rgba(143,107,255,.45)" stroke="#a8c4ff" stroke-width="1.5"/><ellipse cx="116" cy="108" rx="22" ry="15" transform="rotate(-20 116 108)" fill="rgba(143,107,255,.45)" stroke="#a8c4ff" stroke-width="1.5"/></g>
+<path d="M68 48 Q58 24 44 14 M92 48 Q102 24 116 14" stroke="#7468ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="13" rx="7" ry="5" fill="#a8c4ff"/><ellipse cx="116" cy="13" rx="7" ry="5" fill="#a8c4ff"/>
+<circle cx="80" cy="90" r="46" fill="#7468ff"/><ellipse cx="80" cy="104" rx="30" ry="24" fill="#b4adff"/>
+<ellipse cx="64" cy="78" rx="12" ry="14" fill="#fff"/><ellipse cx="96" cy="78" rx="12" ry="14" fill="#fff"/><circle cx="66" cy="82" r="7.5" fill="#1a0a24"/><circle cx="94" cy="82" r="7.5" fill="#1a0a24"/><circle cx="69" cy="79" r="2.5" fill="#fff"/><circle cx="97" cy="79" r="2.5" fill="#fff"/>
+<path d="M62 100 Q80 130 98 100 Z" fill="#2a0a2e"/><ellipse cx="80" cy="115" rx="8" ry="4.5" fill="#d98fb8"/><circle cx="52" cy="98" r="5" fill="#c9b8ff" opacity=".35"/><circle cx="108" cy="98" r="5" fill="#c9b8ff" opacity=".35"/>
+<ellipse cx="66" cy="136" rx="9" ry="5" fill="#7468ff"/><ellipse cx="94" cy="136" rx="9" ry="5" fill="#7468ff"/>`;
+
+function pts(H){const a=[];for(let i=0;i<=N;i++)a.push([175+70*Math.sin(i*0.95),(H-40)-i*((H-100)/N)]);return a}
+function buildScene(el,H,id,opts={}){
+ const P=pts(H),B=H;
+ const city=`<g fill="#1a0f33"><rect x="0" y="${B-110}" width="40" height="110"/><rect x="44" y="${B-140}" width="30" height="140"/><rect x="290" y="${B-124}" width="34" height="124"/><rect x="326" y="${B-154}" width="30" height="154"/></g><g fill="#ff4fd8" opacity=".55"><rect x="12" y="${B-90}" width="5" height="7"/><rect x="54" y="${B-120}" width="5" height="7"/><rect x="300" y="${B-104}" width="5" height="7"/><rect x="336" y="${B-134}" width="5" height="7"/></g><g fill="#5ad7ff" opacity=".5"><rect x="24" y="${B-60}" width="5" height="7"/><rect x="312" y="${B-70}" width="5" height="7"/></g>`;
+ const dots=opts.noPath?"":P.slice(0,N).map((p,i)=>`<circle class="dot" data-i="${i}" cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="4" fill="rgba(200,180,255,.35)"/>`).join("");
+ const path=opts.noPath?"":`<path d="M${P.slice(0,N).map(p=>p[0].toFixed(0)+" "+p[1].toFixed(0)).join(" L")}" stroke="rgba(200,180,255,.25)" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`;
+ el.innerHTML=`<svg viewBox="0 -20 350 ${H+20}" aria-hidden="true">
+ <defs><radialGradient id="g${id}"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>
+ <circle class="halo" cx="175" cy="10" r="110" fill="url(#g${id})" opacity=".35" style="transition:opacity .8s"/>
+ <path d="M350 -20 V-6 Q350 -14 330 -14 H195" stroke="#4b3d6e" stroke-width="5" fill="none"/><path d="M160 -14 H190 L200 4 H150Z" fill="#2b2148" stroke="#6b5aa0" stroke-width="1.5"/><ellipse class="bulb" cx="175" cy="8" rx="18" ry="7" fill="#fff4cf" opacity=".75"/>
+ ${city}${path}${dots}<g class="wind"></g>
+ <g id="${id}" style="transform:translate(${P[0][0]}px,${P[0][1]}px)"><g class="bob"><g class="tilt" style="transform-box:fill-box;transform-origin:center"><g transform="translate(-43,-70) scale(.54)">${MOTH}</g></g></g></g></svg>`;
+ return P;
+}
+function setH(el,P,id,h,lit){
+ el.querySelectorAll(".dot").forEach(d=>{const on=+d.dataset.i<h;d.setAttribute("r",on?6:4);d.setAttribute("fill",on?"#ffe39a":"rgba(200,180,255,.35)");d.style.filter=on?"drop-shadow(0 0 6px #ffd36b)":""});
+ const p=lit?[250,110]:P[h];
+ el.querySelector("#"+id).style.transform=`translate(${p[0]}px,${p[1]}px)`;
+ el.querySelector(".halo").setAttribute("opacity",lit?1:(.3+.06*h).toFixed(2));
+ el.querySelector(".bulb").setAttribute("opacity",lit?1:(.6+.03*h).toFixed(2));
+}
+function gust(el){
+ const w=el.querySelector(".wind");
+ w.setAttribute("class","wind gust");
+ w.innerHTML='<path d="M10 120 Q90 100 160 120 Q200 135 180 155" stroke="#bfe3ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 160 Q80 145 150 162" stroke="#bfe3ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 85 Q100 70 150 82" stroke="#bfe3ff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ const t=el.querySelector(".tilt");t.classList.remove("shake");void t.getBoundingClientRect();t.classList.add("shake");
+ setTimeout(()=>{w.innerHTML=""},1200);
+}
+
+const sS=$("#sceneStart"),sG=$("#sceneGame"),sE=$("#sceneEnd");
+const PS=buildScene(sS,330,"moth");
+let PG,order=[],pos=0,h=0,score=0,streak=0,res={},name="",ac=null;
+
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;
+ if(ok){o.type="sine";o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(1320,t+.18)}else{o.type="triangle";o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(120,t+.3)}
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.35)}catch(e){}}
+function show(id){for(const s of["#start","#game","#end"])$(s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
+function hud(){$("#hgt").textContent=`Висота ${h} / ${N}`;$("#qn").textContent=`Питання ${pos+1} / ${order.length}`;$("#pts").textContent="✦ "+score;$("#barf").style.width=(h/N*100)+"%"}
+
+function start(list,keep){
+ order=list;pos=0;streak=0;
+ if(!keep){h=0;score=0;res={}}
+ show("#game");PG=buildScene(sG,250,"moth2");setH(sG,PG,"moth2",h);render();
+}
+function render(){
+ const q=Q[order[pos]];hud();
+ const t=$("#tag");t.textContent="# "+q.tag;t.className="tag"+(q.boss?" boss":"");
+ $("#q").textContent=q.q;
+ const c=$("#code");c.classList.toggle("hide",!q.code);c.innerHTML=q.code?hl(q.code):"";
+ const items=q.tf?[["Правда",0],["Неправда",1]]:shuf(q.o.map((x,i)=>[x,i]));
+ const box=$("#opts");box.className=q.txt?"one":"";
+ box.innerHTML=items.map(([x,i])=>`<button class="opt glass${q.txt||q.tf?" txt":""}" data-i="${i}">${esc(x)}</button>`).join("");
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,+b.dataset.i));
+ $("#fb").classList.add("hide");
+}
+function pick(btn,i){
+ const qi=order[pos],q=Q[qi],ok=i===q.a;
+ res[qi]=ok;
+ $("#opts").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const j=+b.dataset.i;if(j===q.a)b.classList.add("right");else if(b!==btn)b.classList.add("dim")});
+ if(!ok)btn.classList.add("wrong");
+ beep(ok);
+ if(ok){streak++;h=Math.min(N,h+1);const add=100+(streak>1?20*(streak-1):0)+(q.boss?100:0);score+=add;popup("+"+add)}
+ else{streak=0;h=Math.max(0,h-1);gust(sG);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+ setH(sG,PG,"moth2",h);hud();
+ const f=$("#fb");f.className=ok?"ok":"no";
+ const yes=["Ще один оберт циклу!","Мотя піднялась вище!","Світло ближче!","Правильно, летимо!"];
+ const no=["Ух! Порив вітру","Вітер відніс Мотю","Ой, Мотю здуло"];
+ $("#fbt").textContent=ok?yes[Math.random()*yes.length|0]:no[Math.random()*no.length|0];
+ $("#why").innerHTML=(ok?"":"Мотю віднесло на крок униз. ")+"<b>Простими словами:</b> "+q.why;
+ $("#next").textContent=pos===order.length-1?"До ліхтаря!":"Летіти далі";
+ setTimeout(()=>f.scrollIntoView({behavior:"smooth",block:"nearest"}),80);
+}
+function popup(t){const p=document.createElement("div");p.className="pop";p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),900)}
+$("#next").onclick=()=>{pos++;if(pos<order.length){render();window.scrollTo({top:0,behavior:"smooth"})}else finish()};
+
+function finish(){
+ const n=Q.filter((_,i)=>res[i]).length,miss=Q.map((_,i)=>i).filter(i=>!res[i]);
+ const st=n>=11?3:n>=8?2:n>=4?1:0;const lit=n>=8;
+ $("#rank").textContent=lit?"Мотя долетіла!":"Мотя майже долетіла";
+ $("#endc").textContent=lit?"# Мотя біля світла!":"# ще кілька обертів циклу";
+ $("#who").textContent=(name?name+" · ":"")+"Модуль 2, Урок 5 · Цикл while";
+ $("#stars").innerHTML=[0,1,2].map(i=>i<st?"<b>★</b>":"★").join("");
+ $("#ok").textContent=n+" / "+N;$("#score").textContent=score;
+ $("#tips").innerHTML=miss.length?`<h3>Що повторити</h3><ul>${[...new Set(miss.map(i=>Q[i].tip))].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"<h3>Жодної помилки!</h3><p style='margin:0;font-size:14px'>Ти справжній майстер циклів.</p>";
+ $("#redo").classList.toggle("hide",!miss.length);
+ show("#end");
+ const PE=buildScene(sE,190,"moth3",{noPath:true});setH(sE,PE,"moth3",N,lit);
+ if(!lit){sE.querySelector("#moth3").style.transform="translate(240px,140px)"}
+}
+$("#go").onclick=()=>{name=$("#name").value.trim();start(Q.map((_,i)=>i))};
+$("#name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+$("#redo").onclick=()=>start(Q.map((_,i)=>i).filter(i=>!res[i]),true);
+$("#again").onclick=()=>start(Q.map((_,i)=>i));
+}
+</script>
+</body>
+</html>

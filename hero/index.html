@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створи свого героя</title>
+<meta name="claude:search" content="Гра-тест з Python для дітей «Створи свого героя» в нічному фіолетовому блоковому стилі: кожна правильна відповідь додає блоковому герою круту частину (худі, кепку, світний меч, плащ), а помилка — кумедну (качалку замість руки, каструлю на голові, ковбаску замість меча). Наприкінці — готовий герой і його код зі змінними. Урок про змінні та input(), перемикач української та англійської.">
+<meta property="og:title" content="Створи свого героя — Build Your Hero">
+<meta property="og:description" content="Python-гра: змінні та input. Збери героя кодом! Українська / English.">
+<link rel="icon" href="../favicon.svg">
+<meta name="theme-color" content="#0b0620">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f1e6ff;--mute:#b9a6e0;--card:#1a1030;--line:#05030b;--edge:#4b2f86;--vio:#b57bff;--ok:#4dff9a;--bad:#ff5c8a;--gold:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+html{background:#0b0620}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 6%,rgba(200,150,255,.32) 0,transparent 20%),linear-gradient(180deg,#0b0620 0%,#1a0d38 45%,#2a1350 80%,#120826 100%) fixed;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.wrap{max-width:500px;margin:0 auto;padding:14px 16px 18px;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+.mono{font-family:"JetBrains Mono",monospace}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang{display:inline-flex;background:var(--card);border:3px solid var(--edge);border-radius:12px;box-shadow:0 4px 0 var(--line);overflow:hidden;margin-left:auto}
+.lang button{min-width:48px;min-height:40px;font:800 14px Rubik,sans-serif;padding:0 10px}
+.lang button.on{background:var(--vio);color:#0b0620}
+.blk{background:var(--card);border:3px solid var(--edge);border-radius:14px;box-shadow:0 5px 0 var(--line),0 0 20px rgba(160,90,255,.22)}
+.btn{display:block;width:100%;min-height:58px;border:3px solid #d2a8ff;border-radius:14px;font:22px "Russo One",Rubik,sans-serif;color:#fff;background:linear-gradient(180deg,#a45cff,#7a2fe0);box-shadow:0 6px 0 #3a1470,0 0 24px rgba(180,110,255,.5);text-shadow:0 2px 0 rgba(0,0,0,.35);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #3a1470}
+.btn.alt{background:var(--card);border-color:var(--edge);box-shadow:0 5px 0 var(--line);text-shadow:none}
+.glowt{font-family:"Russo One",Rubik,sans-serif;font-weight:400;color:#f3e6ff;text-shadow:0 4px 0 #05030b,0 0 22px #b57bff,0 0 44px #7a2fe0}
+.sig{margin:auto 0 0;padding-top:16px;text-align:center;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.sig b{color:var(--ink)}.sig i{display:inline-block;width:6px;height:12px;margin-left:2px;vertical-align:-2px;background:var(--vio);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stage{position:relative;margin:10px auto 0;width:100%;max-width:300px}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.part{transform-box:fill-box;transform-origin:center}
+.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-20deg);opacity:0}}
+.float{animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.code{margin:0;padding:12px 14px;border-radius:12px;background:#0b0717;border:1px solid #3a2766;font:14px/1.6 "JetBrains Mono",monospace;color:#e8dcff;white-space:pre-wrap;word-break:break-word}
+.code .v{color:#d2a8ff}.code .s{color:#ffcf4a}.code .s.fun{color:#ff8fb1}.code .c{color:#7c6aa6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{text-align:center}
+#start .lesson{display:inline-block;padding:4px 12px;background:var(--vio);color:#0b0620;border:3px solid var(--line);border-radius:10px;font:800 14px Rubik,sans-serif;transform:rotate(-2deg)}
+#start h1{margin:12px 0 4px;font-size:clamp(32px,9.5vw,44px);line-height:1.02}
+#start .sub{margin:8px auto 0;max-width:340px;color:var(--mute);font-size:16px}
+#start label{display:block;text-align:left;font-weight:700;margin:14px 0 6px}
+#name{width:100%;min-height:54px;padding:0 14px;font:17px Rubik,sans-serif;color:var(--ink)}
+#name::placeholder{color:#8a78b5}
+.nameNote{margin:6px 0 0;text-align:left;font-size:13px;color:var(--mute)}
+#start .btn{margin-top:14px}
+.how{margin-top:14px;text-align:left;padding:12px 14px;font-size:15px}
+.how b{font-family:"Russo One",Rubik,sans-serif;font-weight:400}
+.how ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section id="start" class="wrap">
+  <div class="top"><span class="lesson" data-t="lesson"></span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <h1 class="glowt" data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="stage" id="stStart"></div>
+  <label for="name" data-t="nameL"></label>
+  <input id="name" class="blk" maxlength="16" autocomplete="off">
+  <p class="nameNote mono" data-t="nameNote"></p>
+  <button class="btn" id="go" data-t="play"></button>
+  <div class="how blk"><b data-t="howT"></b><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ul></div>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<style>
+.hud{display:flex;align-items:center;gap:8px;font:800 15px Rubik,sans-serif}
+.hud .pill{padding:5px 10px;border:3px solid var(--edge);border-radius:10px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+#game .stage{max-width:210px;margin-top:4px}
+#partLine{margin:2px 0 0;text-align:center;font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
+#qcard{margin-top:10px;padding:14px 14px 16px}
+.tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:8px;background:var(--vio);color:#0b0620;font:800 13px Rubik,sans-serif}
+.tag.boss{background:var(--bad);color:#fff}
+#q{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+#qcode{margin-top:12px}
+#opts{display:grid;gap:10px;margin-top:12px}
+#opts.two{grid-template-columns:1fr 1fr}#opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:60px;padding:10px 14px;text-align:left;font:700 18px Rubik,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--edge);border-radius:14px;box-shadow:0 5px 0 var(--line),0 0 14px rgba(160,90,255,.18);transition:transform .08s}
+.opt.code{font:700 17px "JetBrains Mono",monospace}
+#opts.two .opt,#opts.three .opt{text-align:center}#opts.three .opt{font-size:20px}
+.opt:active{transform:translateY(3px)}
+.opt.right{background:#103024;border-color:var(--ok);box-shadow:0 5px 0 #0a2a1a,0 0 18px rgba(77,255,154,.45)}
+.opt.wrong{background:#36101f;border-color:var(--bad);box-shadow:0 5px 0 #2a0a14,0 0 18px rgba(255,92,138,.45)}
+.opt.dim{opacity:.4}
+.hintrow{display:flex;justify-content:flex-end;margin-top:10px}
+#hintBtn{min-height:44px;padding:0 14px;border:3px solid var(--edge);border-radius:12px;background:#2b1a52;color:var(--gold);box-shadow:0 4px 0 var(--line);font:800 15px Rubik,sans-serif}
+#hint{margin-top:10px;padding:10px 14px;background:#22143f;border:3px dashed var(--vio);border-radius:12px;font-size:16px}
+#fb{margin-top:12px;padding:14px;animation:up .25s}
+#fb.ok{background:#11281f;border-color:var(--ok)}#fb.no{background:#2a1020;border-color:var(--bad)}
+#fb h3{margin:0;font:21px "Russo One",Rubik,sans-serif;font-weight:400}
+#fb p{margin:6px 0 12px;font-size:16px}
+#fb code{font:15px "JetBrains Mono",monospace;background:#0b0717;color:#ffcf4a;border-radius:6px;padding:1px 6px}
+#fb .newcode{margin:0 0 12px}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+</style>
+<section id="game" class="wrap hide">
+  <div class="hud"><span class="pill" id="prog"></span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <div class="stage" id="stGame"></div>
+  <p id="partLine"></p>
+  <div class="blk" id="qcard"><span class="tag" id="tag"></span><p id="q"></p><pre class="code" id="qcode"></pre></div>
+  <div id="opts"></div>
+  <div class="hintrow" id="hintrow"><button id="hintBtn" data-t="hintBtn"></button></div>
+  <div id="hint" class="hide"></div>
+  <div id="fb" class="blk hide"><h3 id="fbt"></h3><pre class="code newcode" id="newcode"></pre><p id="why"></p><button class="btn" id="next"></button></div>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<style>
+#end{text-align:center}
+#end h2{margin:8px 0 0;font-size:clamp(28px,8.5vw,38px);line-height:1.05}
+#who{margin:6px 0 0;font-weight:700;color:var(--mute)}
+#end .stage{max-width:250px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.stats div{padding:10px}
+.stats strong{display:block;font:30px "Russo One",sans-serif;font-weight:400}
+.stats span{font-size:14px;color:var(--mute)}
+.heroCode{text-align:left;margin-bottom:10px;padding:12px}
+.heroCode h3,#tips h3{margin:0 0 8px;font:18px "Russo One",sans-serif;font-weight:400}
+#badge{margin-bottom:10px;padding:12px 14px;text-align:left;font-size:15px}
+#badge b{font-family:"Russo One",sans-serif;font-weight:400}
+#tips{margin-bottom:12px;padding:12px 14px;text-align:left;font-size:15px}
+#tips ul{margin:0;padding-left:20px}
+#end .btn+.btn{margin-top:12px}
+.shot{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<section id="end" class="wrap hide">
+  <div class="top"><span></span><div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="en">EN</button></div></div>
+  <h2 class="glowt" id="rank"></h2>
+  <p id="who"></p>
+  <div class="stage" id="stEnd"></div>
+  <div class="stats"><div class="blk"><strong id="ok"></strong><span data-t="coolL"></span></div><div class="blk"><strong id="fun"></strong><span data-t="funL"></span></div></div>
+  <div class="heroCode blk"><h3 data-t="codeT"></h3><pre class="code" id="allcode"></pre></div>
+  <div id="badge" class="blk"></div>
+  <div id="tips" class="blk"></div>
+  <button class="btn" id="redo" data-t="redo"></button>
+  <button class="btn alt" id="again" data-t="again"></button>
+  <p class="shot" data-t="shot"></p>
+  <p class="sig">made by <span style="opacity:.6">&gt;&gt;&gt;</span> <b>aarmoney</b><i></i></p>
+</section>
+
+<script>
+{
+const UI={
+ uk:{lesson:"Модуль 1 · Урок 2",title:"Створи свого героя",sub:"Кожна правильна відповідь додає герою круту частину. А помилка… ну, побачиш 😄",
+  nameL:"Як звати твого героя?",namePh:"Ім'я героя",nameNote:'hero_name = input("Ім\'я героя: ")',play:"СТВОРИТИ",
+  howT:"Як грати",how1:"10 питань — 10 частин героя: тіло, голова, ноги, руки, кепка, плащ, меч, улюбленець та ім'я.",how2:"Правильно — герой отримує круту частину.",how3:"Помилка — частина буде кумедна. Наприклад, качалка замість руки!",
+  prog:"Частина",hintBtn:"💡 Підказка",hint:"Підказка",why:"Пояснення:",T:"Правда",F:"Неправда",next:"Далі",fin:"Подивитись героя!",
+  okT:"Нова частина: ",noT:"Ой… ",coolL:"крутих частин",funL:"кумедних частин",codeT:"hero.py — код твого героя",
+  redo:"Виправити кумедні частини",again:"Створити нового героя",shot:"Зроби скриншот героя і надішли вчителю 📸",
+  rank3:"Легендарний герой!",rank2:"Крутий герой!",rank1:"Дуже кумедний герой!",tipsT:"Що повторити",tipsNone:"Жодної помилки! Твій герой ідеальний.",
+  badge:"<b>🎮 Так починаються ігри.</b> У справжніх іграх герої теж зберігаються в змінних: ім'я, здоров'я, зброя. Ти щойно зробив це сам!",
+  next0:"Наступна частина: ",empty:"порожньо",hero:"Герой"},
+ en:{lesson:"Module 1 · Lesson 2",title:"Build Your Hero",sub:"Every right answer gives your hero a cool part. A wrong one… well, you'll see 😄",
+  nameL:"What's your hero's name?",namePh:"Hero name",nameNote:'hero_name = input("Hero name: ")',play:"CREATE",
+  howT:"How to play",how1:"10 questions — 10 hero parts: body, head, legs, arms, cap, cape, sword, pet and name.",how2:"Right answer — your hero gets a cool part.",how3:"Wrong answer — the part gets silly. Like a rolling pin for an arm!",
+  prog:"Part",hintBtn:"💡 Hint",hint:"Hint",why:"Why:",T:"True",F:"False",next:"Next",fin:"See my hero!",
+  okT:"New part: ",noT:"Oops… ",coolL:"cool parts",funL:"silly parts",codeT:"hero.py — your hero's code",
+  redo:"Fix the silly parts",again:"Build a new hero",shot:"Screenshot your hero and send it to your teacher 📸",
+  rank3:"Legendary hero!",rank2:"Cool hero!",rank1:"Very silly hero!",tipsT:"What to review",tipsNone:"Zero mistakes! Your hero is perfect.",
+  badge:"<b>🎮 This is how games start.</b> In real games heroes are stored in variables too: name, health, weapon. You just did it yourself!",
+  next0:"Next part: ",empty:"empty",hero:"Hero"}
+};
+// parts: key, var name, good/fun labels
+const PARTS=[
+ {k:"body",v:"body",g:{uk:"худі",en:"hoodie"},f:{uk:"коробка",en:"cardboard box"},fm:{uk:"замість тіла — картонна коробка!",en:"the body is a cardboard box!"}},
+ {k:"head",v:"head",g:{uk:"блокова голова",en:"block head"},f:{uk:"чайник",en:"teapot"},fm:{uk:"замість голови — чайник!",en:"the head is a teapot!"}},
+ {k:"legs",v:"legs",g:{uk:"кросівки",en:"sneakers"},f:{uk:"олівці",en:"pencils"},fm:{uk:"замість ніг — два олівці!",en:"the legs are two pencils!"}},
+ {k:"armL",v:"left_arm",g:{uk:"рука",en:"arm"},f:{uk:"качалка",en:"rolling pin"},fm:{uk:"замість руки — качалка для тіста!",en:"the arm is a rolling pin!"}},
+ {k:"armR",v:"right_arm",g:{uk:"рука",en:"arm"},f:{uk:"банан",en:"banana"},fm:{uk:"замість руки — банан!",en:"the arm is a banana!"}},
+ {k:"hat",v:"hat",g:{uk:"кепка",en:"cap"},f:{uk:"каструля",en:"saucepan"},fm:{uk:"на голові — каструля!",en:"there's a saucepan on the head!"}},
+ {k:"cape",v:"cape",g:{uk:"світний плащ",en:"glowing cape"},f:{uk:"рушник з качечками",en:"duck towel"},fm:{uk:"замість плаща — рушник з качечками!",en:"the cape is a duck towel!"}},
+ {k:"tool",v:"weapon",g:{uk:"кристальний меч",en:"crystal sword"},f:{uk:"ковбаска",en:"sausage"},fm:{uk:"замість меча — ковбаска!",en:"the sword is a sausage!"}},
+ {k:"pet",v:"pet",g:{uk:"кристал-улюбленець",en:"crystal pet"},f:{uk:"шкарпетка",en:"sock"},fm:{uk:"улюбленець — стара шкарпетка!",en:"the pet is an old sock!"}},
+ {k:"name",v:"hero_name",g:{uk:"ім'я",en:"name"},f:{uk:"name",en:"name"},fm:{uk:"на табличці написано просто «name»!",en:"the name tag just says “name”!"}}
+];
+const Q=[
+{tag:{uk:"Розминка",en:"Warm-up"},q:{uk:"Змінна — це як…",en:"A variable is like…"},o:[{uk:"коробка, де зберігається інформація",en:"a box that stores information"},{uk:"кнопка на клавіатурі",en:"a key on the keyboard"},{uk:"помилка в коді",en:"a bug in the code"}],a:0,
+ hint:{uk:"У неї можна щось покласти.",en:"You can put something in it."},why:{uk:"Змінна — це <b>коробка з назвою</b>. Як <code>body</code> — у ній лежить, з чого зроблене тіло героя.",en:"A variable is a <b>named box</b>. Like <code>body</code> — it holds what your hero's body is made of."},tip:{uk:"Змінна — коробка для інформації.",en:"A variable is a box for information."}},
+{tag:{uk:"Знак",en:"Symbol"},q:{uk:"Яким знаком кладемо значення в змінну?",en:"Which symbol puts a value into a variable?"},o:["=","+","?"],a:0,mono:1,
+ hint:{uk:"head ▢ \"блокова голова\"",en:"head ▢ \"block head\""},why:{uk:"<code>=</code> означає «поклади в коробку»: <code>head = \"…\"</code>.",en:"<code>=</code> means “put in the box”: <code>head = \"…\"</code>."},tip:{uk:"= кладе значення в змінну.",en:"= puts a value into a variable."}},
+{tag:{uk:"Назва",en:"Name"},q:{uk:"Яка назва змінної правильна?",en:"Which variable name is correct?"},o:["legs","1legs","?legs"],a:0,mono:1,
+ hint:{uk:"Назва починається з англійської букви.",en:"A name starts with an English letter."},why:{uk:"Назва змінної починається з <b>англійської букви</b>: <code>legs</code>, <code>player1</code>.",en:"A variable name starts with an <b>English letter</b>: <code>legs</code>, <code>player1</code>."},tip:{uk:"Назва змінної — з англійської букви.",en:"Variable names start with an English letter."}},
+{tag:{uk:"Правда чи ні?",en:"True or false?"},tf:1,q:{uk:"Назва змінної може починатися з цифри.",en:"A variable name can start with a digit."},a:1,
+ hint:{uk:"Згадай попереднє питання.",en:"Remember the last question."},why:{uk:"Ні: <code>1arm</code> — помилка. Спочатку буква, потім можна цифри: <code>arm1</code>.",en:"No: <code>1arm</code> is an error. Letter first, digits after: <code>arm1</code>."},tip:{uk:"Цифра на початку назви — помилка.",en:"A digit at the start of a name is an error."}},
+{tag:{uk:"Що виведе?",en:"What's printed?"},q:{uk:"Що покаже програма?",en:"What will the program show?"},code:"coins = 5\nprint(coins)",o:["5","coins",{uk:"Помилку",en:"An error"}],a:0,mono:1,
+ hint:{uk:"Без лапок — це змінна, а не текст.",en:"No quotes means it's a variable, not text."},why:{uk:"<code>print(coins)</code> показує, що лежить у коробці coins, — <b>5</b>.",en:"<code>print(coins)</code> shows what's inside the box coins — <b>5</b>."},tip:{uk:"print(змінна) показує її значення.",en:"print(variable) shows its value."}},
+{tag:{uk:"Що виведе?",en:"What's printed?"},q:{uk:"Було 10 яблук, одне з'їли. Що покаже програма?",en:"There were 10 apples, one was eaten. What's shown?"},code:"apples = 10\napples = apples - 1\nprint(apples)",o:["9","10","11"],a:0,mono:1,
+ hint:{uk:"10 − 1 = ?",en:"10 − 1 = ?"},why:{uk:"Беремо 10, віднімаємо 1 і кладемо назад у коробку. Тепер там <b>9</b>.",en:"Take 10, subtract 1, put it back in the box. Now it holds <b>9</b>."},tip:{uk:"Змінну можна змінювати: apples = apples - 1.",en:"You can change a variable: apples = apples - 1."}},
+{tag:{uk:"Математика",en:"Math"},q:{uk:"Що покаже програма?",en:"What will the program show?"},code:"power = 5\nbonus = 3\nprint(power + bonus)",o:["8","53","power + bonus"],a:0,mono:1,
+ hint:{uk:"5 + 3 = ?",en:"5 + 3 = ?"},why:{uk:"power = 5, bonus = 3. Python додає числа: <b>8</b>. Так у грі рахують силу героя!",en:"power = 5, bonus = 3. Python adds them: <b>8</b>. That's how games count a hero's power!"},tip:{uk:"Змінні з числами можна додавати.",en:"You can add variables that hold numbers."}},
+{tag:{uk:"Команда",en:"Command"},q:{uk:"Яка команда дозволяє ввести текст з клавіатури?",en:"Which command lets you type text on the keyboard?"},o:["input()","print()","enter()"],a:0,mono:1,
+ hint:{uk:"Англійською «ввід».",en:"It means “input”."},why:{uk:"<code>input()</code> чекає, поки людина щось напише, і віддає цей текст програмі.",en:"<code>input()</code> waits for the person to type and gives that text to the program."},tip:{uk:"input() — ввести текст, print() — показати.",en:"input() takes text in, print() shows it."}},
+{tag:{uk:"Що в дужках?",en:"What's in the brackets?"},q:{uk:"Що означає текст у лапках тут?",en:"What does the text in quotes mean here?"},code:{uk:'pet = input("Хто твій улюбленець?")',en:'pet = input("Who is your pet?")'},o:[{uk:"Питання-підказка для людини",en:"A question shown to the person"},{uk:"Назва змінної",en:"The variable's name"},{uk:"Відповідь людини",en:"The person's answer"}],a:0,
+ hint:{uk:"Цей текст людина бачить на екрані.",en:"The person sees this text on screen."},why:{uk:"Текст у дужках — це <b>питання</b>, яке побачить людина. А відповідь потрапить у змінну <code>pet</code>.",en:"The text in brackets is the <b>question</b> the person sees. The answer goes into <code>pet</code>."},tip:{uk:"У input(\"…\") пишемо питання для людини.",en:"Inside input(\"…\") we write a question for the person."}},
+{tag:{uk:"Бос: ім'я героя",en:"Boss: hero name"},boss:1,q:{uk:"Що покаже програма?",en:"What will the program show?"},code:{uk:'hero_name = "Макс"\nprint("Привіт, " + hero_name)',en:'hero_name = "Max"\nprint("Hi, " + hero_name)'},o:[{uk:"Привіт, Макс",en:"Hi, Max"},{uk:"Привіт, hero_name",en:"Hi, hero_name"},{uk:"Помилку",en:"An error"}],a:0,
+ hint:{uk:"hero_name — змінна, а в ній лежить ім'я.",en:"hero_name is a variable holding a name."},why:{uk:"<code>+</code> склеює «Привіт, » зі значенням змінної — <b>Макс</b>. Без лапок — це змінна!",en:"<code>+</code> glues “Hi, ” to the variable's value — <b>Max</b>. No quotes means variable!"},tip:{uk:"Текст + змінна склеює їх: \"Привіт, \" + name.",en:"Text + variable glues them: \"Hi, \" + name."}}
+];
+const N=Q.length;
+let L="uk";try{const sv=localStorage.getItem("heroLang");if(sv==="uk"||sv==="en")L=sv}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tx=o=>o&&typeof o==="object"?o[L]:o;
+const t=k=>UI[L][k];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hl=c=>esc(c).replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/\b(print|input)\b(?=\()/g,'<span class="v">$1</span>');
+
+// ---------- hero drawing (viewBox 0 0 200 260)
+const S='stroke="#05030b" stroke-width="3" stroke-linejoin="round"';
+const G={ // ghost outlines
+ cape:'<rect x="62" y="96" width="76" height="110" rx="6"/>',body:'<rect x="72" y="96" width="56" height="66" rx="4"/>',legs:'<rect x="76" y="162" width="22" height="58"/><rect x="102" y="162" width="22" height="58"/>',
+ armL:'<rect x="50" y="98" width="20" height="58" rx="3"/>',armR:'<rect x="130" y="98" width="20" height="58" rx="3"/>',head:'<rect x="70" y="36" width="60" height="58" rx="6"/>',
+ hat:'<rect x="66" y="22" width="68" height="18" rx="4"/>',tool:'<rect x="150" y="62" width="16" height="90" rx="3"/>',pet:'<rect x="14" y="192" width="34" height="30" rx="6"/>',name:'<rect x="40" y="0" width="120" height="18" rx="5"/>'};
+function partSVG(k,good,nm){
+ if(good)switch(k){
+  case"cape":return `<path d="M64 98 H136 L146 210 Q100 222 54 210Z" fill="#7a2fe0" ${S}/><path d="M70 104 H130 L138 200 Q100 210 62 200Z" fill="#a45cff" opacity=".7"/><path d="M54 210 Q100 222 146 210" stroke="#e0b8ff" stroke-width="3" fill="none" style="filter:drop-shadow(0 0 6px #b57bff)"/>`;
+  case"body":return `<rect x="72" y="96" width="56" height="66" rx="4" fill="#5a3bb0" ${S}/><rect x="90" y="96" width="20" height="10" fill="#3d2780"/><rect x="84" y="126" width="32" height="18" rx="3" fill="#4a2f98" ${S}/><rect x="96" y="106" width="3" height="16" fill="#e0b8ff"/><rect x="101" y="106" width="3" height="16" fill="#e0b8ff"/>`;
+  case"legs":return `<rect x="76" y="162" width="22" height="50" fill="#231a3d" ${S}/><rect x="102" y="162" width="22" height="50" fill="#231a3d" ${S}/><rect x="72" y="208" width="28" height="14" rx="3" fill="#e0b8ff" ${S}/><rect x="100" y="208" width="28" height="14" rx="3" fill="#e0b8ff" ${S}/><rect x="72" y="216" width="28" height="4" fill="#7a2fe0"/><rect x="100" y="216" width="28" height="4" fill="#7a2fe0"/>`;
+  case"armL":return `<rect x="50" y="98" width="20" height="50" rx="3" fill="#5a3bb0" ${S}/><rect x="51" y="144" width="18" height="14" rx="3" fill="#ffcf9e" ${S}/>`;
+  case"armR":return `<rect x="130" y="98" width="20" height="50" rx="3" fill="#5a3bb0" ${S}/><rect x="131" y="144" width="18" height="14" rx="3" fill="#ffcf9e" ${S}/>`;
+  case"head":return `<rect x="70" y="36" width="60" height="58" rx="6" fill="#ffcf9e" ${S}/><rect x="84" y="56" width="9" height="11" fill="#05030b"/><rect x="107" y="56" width="9" height="11" fill="#05030b"/><rect x="86" y="57" width="3" height="3" fill="#fff"/><rect x="109" y="57" width="3" height="3" fill="#fff"/><path d="M88 78 Q100 86 112 78" stroke="#05030b" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="76" y="70" width="8" height="5" rx="2" fill="#ff9ab5" opacity=".7"/><rect x="116" y="70" width="8" height="5" rx="2" fill="#ff9ab5" opacity=".7"/>`;
+  case"hat":return `<rect x="66" y="24" width="68" height="20" rx="5" fill="#c27bff" ${S}/><rect x="112" y="36" width="34" height="8" rx="3" fill="#c27bff" ${S}/><rect x="94" y="28" width="12" height="10" rx="2" fill="#7dffc8" style="filter:drop-shadow(0 0 4px #7dffc8)"/>`;
+  case"tool":return `<g transform="rotate(14 158 110)"><path d="M152 64 L164 52 L170 64 L164 140 L158 140Z" fill="#d2a8ff" ${S} style="filter:drop-shadow(0 0 8px #b57bff)"/><path d="M158 70 L164 60 L166 70 L162 132Z" fill="#fff" opacity=".6"/><rect x="146" y="138" width="30" height="8" rx="2" fill="#7a2fe0" ${S}/><rect x="157" y="146" width="8" height="18" fill="#3d2780" ${S}/></g>`;
+  case"pet":return `<g class="float"><rect x="16" y="192" width="30" height="30" rx="4" fill="#7dffc8" ${S} style="filter:drop-shadow(0 0 8px #7dffc8)"/><rect x="23" y="202" width="5" height="6" fill="#05030b"/><rect x="34" y="202" width="5" height="6" fill="#05030b"/><rect x="26" y="212" width="10" height="3" fill="#05030b"/></g>`;
+  case"name":return `<rect x="${100-Math.max(40,nm.length*5+16)}" y="0" width="${Math.max(80,nm.length*10+32)}" height="20" rx="6" fill="#0b0717" stroke="#b57bff" stroke-width="2"/><text x="100" y="15" text-anchor="middle" font-family="Russo One,Rubik,sans-serif" font-size="13" fill="#f3e6ff">${esc(nm)}</text>`;
+ } else switch(k){
+  case"cape":return `<path d="M64 98 H136 L142 206 H58Z" fill="#ff9ab5" ${S}/>${[70,96,122].map((x,i)=>`<g transform="translate(${x} ${130+i*18})"><ellipse cx="6" cy="6" rx="7" ry="5" fill="#ffe08a"/><circle cx="11" cy="1" r="3.5" fill="#ffe08a"/><path d="M14 1 l4 1 -4 1z" fill="#ff8a1f"/></g>`).join("")}<path d="M58 206 H142" stroke="#fff" stroke-width="4" stroke-dasharray="3 4"/>`;
+  case"body":return `<rect x="70" y="96" width="60" height="66" fill="#c8955a" ${S}/><rect x="70" y="122" width="60" height="9" fill="#e8c27a" opacity=".8"/><text x="100" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#5a3a18">${L==="uk"?"КРИХКЕ":"FRAGILE"}</text><path d="M80 104 l6 8 M86 104 l-6 8" stroke="#5a3a18" stroke-width="2"/>`;
+  case"legs":return `${[76,102].map(x=>`<rect x="${x}" y="162" width="22" height="44" fill="#ffd23f" ${S}/><rect x="${x}" y="162" width="22" height="8" fill="#ff8fb1" ${S}/><path d="M${x} 206 L${x+11} 226 L${x+22} 206Z" fill="#f3d2a0" ${S}/><path d="M${x+7} 218 L${x+11} 226 L${x+15} 218Z" fill="#05030b"/><rect x="${x+7}" y="172" width="3" height="32" fill="#e6b800"/>`).join("")}`;
+  case"armL":return `<g transform="rotate(28 60 104)"><rect x="44" y="96" width="32" height="15" rx="7" fill="#d9a066" ${S}/><rect x="36" y="100" width="10" height="7" rx="3" fill="#b5793d" ${S}/><rect x="74" y="100" width="10" height="7" rx="3" fill="#b5793d" ${S}/><path d="M50 100 H70" stroke="#f0c48c" stroke-width="2"/></g>`;
+  case"armR":return `<path d="M132 100 Q160 120 146 162 Q140 150 130 112Z" fill="#ffe14d" ${S}/><path d="M146 162 l4 6" stroke="#5a3a18" stroke-width="4" stroke-linecap="round"/><path d="M132 100 l-4 -5" stroke="#5a3a18" stroke-width="4" stroke-linecap="round"/>`;
+  case"head":return `<ellipse cx="100" cy="68" rx="34" ry="28" fill="#dfe6ff" ${S}/><path d="M66 66 Q48 58 46 44" stroke="#05030b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M66 66 Q48 58 46 44" stroke="#dfe6ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M134 56 Q152 60 146 80 Q140 88 132 80" fill="none" ${S} stroke-width="5"/><rect x="88" y="34" width="24" height="10" rx="4" fill="#b8c4ff" ${S}/><circle cx="100" cy="32" r="4" fill="#b8c4ff" ${S}/><circle cx="90" cy="66" r="4" fill="#05030b"/><circle cx="110" cy="66" r="4" fill="#05030b"/><ellipse cx="100" cy="80" rx="5" ry="3.5" fill="#05030b"/>`;
+  case"hat":return `<rect x="70" y="18" width="60" height="22" rx="3" fill="#9aa4b8" ${S}/><rect x="66" y="36" width="68" height="6" rx="2" fill="#7c859a" ${S}/><rect x="130" y="24" width="30" height="7" rx="3" fill="#3a3f52" ${S}/><path d="M78 24 h10" stroke="#e6ebf5" stroke-width="3"/>`;
+  case"tool":return `<path d="M156 70 Q176 110 158 156" stroke="#05030b" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M156 70 Q176 110 158 156" stroke="#c0604a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M162 90 l4 -2 M166 112 l4 -1 M164 134 l4 0" stroke="#e8977d" stroke-width="2.5" stroke-linecap="round"/>`;
+  case"pet":return `<g class="float"><path d="M24 186 H42 V208 Q42 222 30 222 H14 Q8 222 8 214 Q8 208 16 208 H24Z" fill="#fff" ${S}/><path d="M24 192 H42 M24 198 H42" stroke="#ff5c8a" stroke-width="4"/><circle cx="30" cy="212" r="2" fill="#05030b"/><circle cx="20" cy="214" r="2" fill="#05030b"/></g>`;
+  case"name":return `<rect x="56" y="0" width="88" height="20" rx="6" fill="#0b0717" stroke="#ff5c8a" stroke-width="2"/><text x="100" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#ff8fb1">"name"</text><path d="M66 22 q4 3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" stroke="#ff5c8a" stroke-width="1.5" fill="none"/>`;
+ }
+}
+const ORDER=["pet","cape","legs","body","armL","armR","tool","head","hat","name"]; // draw order
+let built={},heroName="",lastPop=null;
+function drawHero(el,opt={}){
+ const ghost=Object.keys(G).filter(k=>!(k in built)).map(k=>`<g fill="rgba(181,123,255,.08)" stroke="rgba(181,123,255,.5)" stroke-width="2" stroke-dasharray="5 5">${G[k]}</g>`).join("");
+ const parts=ORDER.filter(k=>k in built).map(k=>`<g class="part${k===lastPop&&!opt.noPop?" pop":""}">${partSVG(k,built[k],heroName||t("hero"))}</g>`).join("");
+ el.innerHTML=`<svg viewBox="0 -8 200 248" aria-hidden="true"><ellipse cx="100" cy="230" rx="70" ry="9" fill="#b57bff" opacity=".25" style="filter:blur(2px)"/><rect x="40" y="224" width="120" height="12" fill="#2e2748" stroke="#05030b" stroke-width="3"/><rect x="56" y="227" width="6" height="5" fill="#c27bff"/><rect x="132" y="228" width="5" height="5" fill="#e0b8ff"/>${ghost}${parts}</svg>`;
+}
+const partOfQ=i=>PARTS[i]; // q i → part i
+function codeLines(onlyIdx){
+ return PARTS.map((p,i)=>{if(!(p.k in built))return null;
+  if(p.k==="name")return built.name?`<span class="v">hero_name</span> = <span class="s">"${esc(heroName||t("hero"))}"</span>`:`<span class="v">hero_name</span> = <span class="s fun">"name"</span>  <span class="c"># ${L==="uk"?"ой!":"oops!"}</span>`;
+  const val=built[p.k]?tx(p.g):tx(p.f);return `<span class="v">${p.v}</span> = <span class="s${built[p.k]?"":" fun"}">"${esc(val)}"</span>`}).filter(Boolean);
+}
+
+function lineFor(p){if(!(p.k in built))return "";
+ if(p.k==="name")return built.name?`<span class="v">hero_name</span> = <span class="s">"${esc(heroName||t("hero"))}"</span>`:`<span class="v">hero_name</span> = <span class="s fun">"name"</span>  <span class="c"># ${L==="uk"?"ой!":"oops!"}</span>`;
+ return `<span class="v">${p.v}</span> = <span class="s${built[p.k]?"":" fun"}">"${esc(built[p.k]?tx(p.g):tx(p.f))}"</span>`}
+let order=[],pos=0,res={},screen="start",answered=null,ac=null;
+function applyLang(){
+ document.documentElement.lang=L;document.title=t("title");
+ document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t(e.dataset.t));
+ $("#name").placeholder=t("namePh");
+ document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.dataset.l===L);b.setAttribute("aria-pressed",b.dataset.l===L)});
+ if(screen==="start"){built={};drawHero($("#stStart"))}
+ if(screen==="game"){drawHero($("#stGame"),{noPop:1});render(true)}
+ if(screen==="end")finish(true);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("heroLang",L)}catch(e){}applyLang()});
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const s=ac.currentTime;o.type=ok?"square":"sawtooth";
+ if(ok){o.frequency.setValueAtTime(523,s);o.frequency.setValueAtTime(784,s+.08);o.frequency.setValueAtTime(1046,s+.16)}else{o.frequency.setValueAtTime(400,s);o.frequency.setValueAtTime(300,s+.12);o.frequency.setValueAtTime(200,s+.24)}
+ g.gain.setValueAtTime(.05,s);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.start(s);o.stop(s+.4)}catch(e){}}
+function show(id){screen=id;for(const s of["start","game","end"])$("#"+s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
+
+function start(list,keep){order=list;pos=0;if(!keep){built={};res={}}lastPop=null;show("game");drawHero($("#stGame"),{noPop:1});render()}
+function render(keepAns){
+ const qi=order[pos],q=Q[qi],p=partOfQ(qi);
+ $("#prog").textContent=`${t("prog")} ${pos+1}/${order.length}`;
+ $("#partLine").innerHTML=`<span style="color:var(--vio)">${p.v}</span> = ?`;
+ const tg=$("#tag");tg.textContent=tx(q.tag);tg.className="tag"+(q.boss?" boss":"");
+ $("#q").textContent=tx(q.q);
+ const c=$("#qcode"),code=tx(q.code);c.classList.toggle("hide",!code);c.innerHTML=code?hl(code):"";
+ if(!keepAns||!q._it)q._it=q.tf?[0,1]:shuf(q.o.map((_,i)=>i));
+ const short=!q.tf&&q.o.every(o=>String(tx(o)).length<=9);
+ const box=$("#opts");box.className=short?"three":q.tf?"two":"";
+ box.innerHTML=q._it.map(i=>`<button class="opt${q.mono?" code":""}" data-i="${i}">${esc(q.tf?(i?t("F"):t("T")):tx(q.o[i]))}</button>`).join("");
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,+b.dataset.i));
+ $("#hint").classList.add("hide");$("#hint").innerHTML=`<b>${t("hint")}:</b> ${tx(q.hint)}`;
+ $("#hintrow").classList.remove("hide");$("#fb").classList.add("hide");
+ if(keepAns&&answered!==null){const b=box.querySelector(`.opt[data-i="${answered}"]`);if(b)mark(b,answered)}
+}
+function mark(btn,i){
+ const qi=order[pos],q=Q[qi],p=partOfQ(qi),ok=i===q.a;
+ $("#opts").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const j=+b.dataset.i;if(j===q.a)b.classList.add("right");else if(b!==btn)b.classList.add("dim")});
+ if(!ok)btn.classList.add("wrong");
+ $("#hintrow").classList.add("hide");
+ const f=$("#fb");f.className="blk "+(ok?"ok":"no");
+ $("#fbt").textContent=ok?t("okT")+tx(p.g)+"!":t("noT")+tx(p.fm)+" 😂";
+ $("#newcode").innerHTML=lineFor(p);
+ $("#why").innerHTML=`<b>${t("why")}</b> ${tx(q.why)}`;
+ $("#next").textContent=pos===order.length-1?t("fin"):t("next");
+ return ok;
+}
+function pick(btn,i){
+ answered=i;const qi=order[pos],q=Q[qi],p=partOfQ(qi),ok=i===q.a;res[qi]=ok;
+ built[p.k]=ok;lastPop=p.k;
+ mark(btn,i);beep(ok);drawHero($("#stGame"));
+ try{if(!ok&&navigator.vibrate)navigator.vibrate(120)}catch(e){}
+ setTimeout(()=>$("#fb").scrollIntoView({behavior:"smooth",block:"nearest"}),120);
+}
+$("#hintBtn").onclick=()=>$("#hint").classList.toggle("hide");
+$("#next").onclick=()=>{answered=null;pos++;if(pos<order.length){render();window.scrollTo({top:0,behavior:"smooth"})}else finish()};
+
+function finish(again){
+ const good=PARTS.filter(p=>built[p.k]).length,fun=N-good;
+ $("#rank").textContent=good>=9?t("rank3"):good>=6?t("rank2"):t("rank1");
+ $("#who").textContent=(heroName||t("hero"))+" · "+t("lesson");
+ $("#ok").textContent=good;$("#fun").textContent=fun;
+ $("#allcode").innerHTML=codeLines().join("\n");
+ $("#badge").innerHTML=t("badge");
+ const miss=Q.map((_,i)=>i).filter(i=>!res[i]);
+ $("#tips").innerHTML=miss.length?`<h3>${t("tipsT")}</h3><ul>${miss.map(i=>`<li>${esc(tx(Q[i].tip))}</li>`).join("")}</ul>`:`<h3>⭐</h3><p style="margin:0">${t("tipsNone")}</p>`;
+ $("#redo").classList.toggle("hide",!miss.length);
+ if(!again)show("end");
+ lastPop=null;drawHero($("#stEnd"),{noPop:1});
+}
+$("#go").onclick=()=>{heroName=$("#name").value.trim();start(Q.map((_,i)=>i))};
+$("#name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+$("#redo").onclick=()=>start(Q.map((_,i)=>i).filter(i=>!res[i]),true);
+$("#again").onclick=()=>{built={};start(Q.map((_,i)=>i))};
+applyLang();
+}
+</script>
+</body>
+</html>
